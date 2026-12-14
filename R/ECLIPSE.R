@@ -145,7 +145,7 @@ ECLIPSE <- function(seurat_object,
         stop("Batch column should be numeric. Please try again.")
     }
 
-    if (sum((seurat_object@meta.data[[batch]] %% 1) != 0) |
+    if (sum((seurat_object@meta.data[[batch]] %% 1) != 0, na.rm = T) |
         1 %in% seurat_object@meta.data[[batch]] == FALSE ) {
         stop("Batch column must contain whole numbers and start with 1. ",
             "Please try again.")
